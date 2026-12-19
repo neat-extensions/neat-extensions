@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to record your screen — Neat Record</title>
+<link rel="canonical" href="https://neatextensions.com/record/help.html">
+<script>if(location.hostname==="neat-extensions.github.io")location.replace("https://neatextensions.com"+location.pathname.slice(16)+location.search+location.hash)</script>
+<meta name="description" content="Record part of a web page, your whole screen, a window or the page you're on, in Chrome or Edge. Press Record, draw a box, your video is in Downloads.">
+<link rel="icon" href="icon-128.png">
+<style>
+:root {
+  --surface: #ffffff;
+  --surface-2: #f6f6f8;
+  --surface-3: #ececf0;
+  --text: #111114;
+  --muted: #62626d;
+  --border: rgba(17, 17, 20, 0.09);
+  --accent: #d6363c;
+  --accent-hover: #c22d33;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdeceb;
+  --focus: #d6363c;
+  --shadow: 0 1px 2px rgba(17, 17, 20, 0.06), 0 8px 24px rgba(17, 17, 20, 0.10);
+  --shadow-lg: 0 2px 6px rgba(17, 17, 20, 0.08), 0 18px 48px rgba(17, 17, 20, 0.18);
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #18181b;
+    --surface-2: #222226;
+    --surface-3: #2d2d32;
+    --text: #f3f3f5;
+    --muted: #a1a1ab;
+    --border: rgba(255, 255, 255, 0.09);
+    --accent: #e0444a;
+    --accent-hover: #ea5a5f;
+    --accent-ink: #ffffff;
+    --accent-soft: #3a1d1f;
+    --focus: #ff8a8e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 48px rgba(0, 0, 0, 0.6);
+  }
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--surface-2);color:var(--text);font:18px/1.6 var(--font)}
+main{max-width:880px;margin:0 auto;padding:40px 20px 80px}a{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none;color:var(--text)}.brand img{width:36px;height:36px;border-radius:8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:24px 0 8px;letter-spacing:-.02em}h2{font-size:26px;margin:48px 0 12px;letter-spacing:-.01em}
+.muted{color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;text-decoration:none;box-shadow:0 6px 16px rgba(214,54,60,.3)}
+.btn[aria-disabled="true"]{background:var(--surface-3);color:var(--muted);box-shadow:none;cursor:not-allowed}
+footer{margin-top:64px;font-size:15px}footer a{margin-right:16px}
+img.shot{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow-lg)}
+.step{display:grid;grid-template-columns:72px 1fr;gap:20px;margin:40px 0;align-items:start}
+.num{width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 36px/1 var(--font)}
+.step h2{margin:6px 0 16px;font-size:30px}.step p{margin:0 0 16px;font-size:20px}
+.ways{display:grid;gap:12px;margin-top:16px}.way{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--surface);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.way-icon{width:48px;height:48px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}.way-note{margin:8px 0 0;font-size:16px}
+.levels{display:grid;gap:12px;margin-top:16px}.level{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:var(--surface);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.level b{font-size:22px}.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:650}
+@media (max-width:640px){.step{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:28px}}
+</style></head>
+<body><main>
+<a class="brand" href="help.html"><img src="icon-128.png" alt="">Neat Record</a>
+<h1>How to record your screen</h1>
+<p class="muted">There are 4 ways to record. Pick one. Then follow the steps.</p>
+<h2 id="ways">Four ways to record</h2>
+<div class="ways">
+<div class="way"><span class="way-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 3h12v12H3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.1"/><path d="M11.5 11.5l10 3.7-4.3 1.5-1.9 4.5z" fill="currentColor"/></svg></span><div><b>Draw a box</b> — You draw a box on the page. Only what is inside the box goes in the video. Everything outside stays out.</div></div>
+<div class="way"><span class="way-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M2.5 4h19v12.5h-19z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16.5v3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 20.5h9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Screen</b> — Everything on your monitor goes in the video — all your windows, the taskbar, everything you see.</div></div>
+<div class="way"><span class="way-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 4.5h18v15H3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8.5h18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.8 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Window</b> — Pick one program, say Excel. Only Excel goes in the video. If you open something on top of it, that doesn't go in.<p class="muted way-note">Sound is off in Window mode — your browser can't record one window's sound. Use Screen or This page for sound.</p></div></div>
+<div class="way"><span class="way-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 8.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 4h7.5v4.5H3.5z" fill="currentColor"/><path d="M12 8.5V4.75h7.5V8.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>This page</b> — Only the web page you are on right now goes in the video. If you switch to another tab, the video keeps filming this one — nothing else gets in by accident.</div></div>
+</div>
+<section class="step" id="step-1"><div class="num" aria-hidden="true">1</div><div><h2>Click the Neat Record icon</h2><p>It's at the top right of your browser. If you can't see it, click the puzzle piece and pin Neat Record.</p><img class="shot" src="help-1-icon.png" alt="The extension's icon in the browser's toolbar, with its panel open" width="1280" height="800" loading="eager"></div></section>
+<section class="step" id="step-2"><div class="num" aria-hidden="true">2</div><div><h2>Pick a way. Press Record.</h2><p>Pick <b>Draw a box</b>, <b>Screen</b>, <b>Window</b> or <b>This page</b>. Then press the big red button. The panel closes.</p><img class="shot" src="help-2-record.png" alt="The panel with an arrow pointing at the big round Record button" width="1280" height="800" loading="eager"></div></section>
+<section class="step" id="step-3"><div class="num" aria-hidden="true">3</div><div><h2>Draw your box</h2><p>Press and hold on the page. Move to make a box. Let go. Recording starts now. Changed your mind? Press <b>Esc</b>.<br>Picked Screen or Window? Your browser asks what to share. Click it, then <b>Share</b>.<br>Want the computer's sound with Screen? First turn on <b>Share system audio</b> in that window (in Edge it says <b>Share with system audio</b>, and the button then reads <b>Share with Audio</b>).</p><img class="shot" src="help-3-draw.png" alt="A box being dragged over part of a web page; the rest is darker" width="1280" height="800" loading="lazy"></div></section>
+<section class="step" id="step-4"><div class="num" aria-hidden="true">4</div><div><h2>Press Stop. Your video is in Downloads.</h2><p>Press <b>Stop</b> on the little bar. Your video is in your <b>Downloads</b> folder.<br>Recording This page, the Screen or a Window? There is no bar. Click the Neat Record icon, then press <b>Stop</b>.</p><img class="shot" src="help-4-stop.png" alt="The small recording bar with a timer and a Stop button, next to the box" width="1280" height="800" loading="lazy"></div></section><h2 id="share">Share it (Pro)</h2>
+<section class="step" id="step-5"><div class="num" aria-hidden="true">5</div><div><h2>Press Share</h2><p>On the “Saved” card. Your video goes to your own Google Drive and you get a link.<br>Closed the card? Click the Neat Record icon, then <b>Last recording</b>.</p><img class="shot" src="help-5-share.png" alt="The Saved card with Show, Share, Trim and GIF buttons" width="1280" height="800" loading="lazy"></div></section>
+<section class="step" id="step-6"><div class="num" aria-hidden="true">6</div><div><h2>Click Allow — only the first time</h2><p>Google may ask you to sign in first. Then it asks once if Neat Record may put files in your Drive. It can only see the files it makes, nothing else. Anyone you give the link to can watch the video.</p><img class="shot" src="help-6-allow.png" alt="A drawing of Google's permission window with an arrow at Allow" width="1280" height="800" loading="lazy"></div></section>
+<section class="step" id="step-7"><div class="num" aria-hidden="true">7</div><div><h2>Press Copy</h2><p>It says <b>Link ready</b>. Press <b>Copy</b>. Now the link is copied. (Often it is copied for you already.)</p><img class="shot" src="help-7-copy.png" alt="The panel's Saved card saying Link ready, with an arrow at the Copy button" width="1280" height="800" loading="lazy"></div></section>
+<section class="step" id="step-8"><div class="num" aria-hidden="true">8</div><div><h2>Paste the link anywhere</h2><p>Paste it in an email, a chat or a document (<b>Ctrl+V</b>, or <b>⌘V</b> on a Mac). Anyone with the link can watch.</p><img class="shot" src="help-8-paste.png" alt="A chat message with the Drive link pasted in" width="1280" height="800" loading="lazy"></div></section>
+<h2 id="quality">Good, Better or Best?</h2>
+<p>Pick one under the switches before you press Record.</p>
+<div class="levels">
+<div class="level"><b>Good</b><div>Small files. Fine for a quick message.<br><span class="muted">720p · ~10 MB a minute</span></div></div>
+<div class="level"><b>Better</b><div>Sharp and clear. The one to use most days.<br><span class="muted">1080p HD · ~20 MB a minute</span></div></div>
+<div class="level"><b>Best<span class="pill">Pro</span></b><div>Super sharp, for big screens and tiny text.<br><span class="muted">1440p / 4K · ~40 MB a minute</span></div></div>
+</div>
+<p class="muted" style="margin-top:16px">Free recordings can be up to 10 minutes long. At 10:00 the recording stops by itself and is saved — nothing is lost. <a href="pro.html">Pro</a> has no limit.</p>
+<h2 id="trouble">If something doesn't work</h2>
+<ul>
+<li><b>“This page can't be recorded”</b> — your browser doesn't let anyone record its own pages, like its start page. Open a normal website, or pick Screen or Window.</li>
+<li><b>No sound in Window mode</b> — your browser can't record one window's sound. Use Screen or This page for sound.</li>
+<li><b>No computer sound with Screen</b> — in the window that asks what to share, turn on <b>Share system audio</b> (Edge: <b>Share with system audio</b>) before you press Share.</li>
+<li><b>The camera circle says “Camera blocked”</b> — some websites don't allow cameras. Turn Camera off for that site, or allow the camera in the address bar.</li>
+<li><b>Your browser asked where to save, and you closed that window</b> — press <b>Save again</b>.</li>
+<li><b>Alt+Shift+R does nothing</b> (Pro) — your browser didn't set the shortcut: open <b>chrome://extensions/shortcuts</b> (in Edge, <b>edge://extensions/shortcuts</b>) and type Alt+Shift+R into the box next to Neat Record.</li>
+</ul>
+<footer><a href="pro.html">Pro</a><a href="privacy.html">Privacy</a><a href="mailto:support@neatextensions.com">support@neatextensions.com</a></footer>
+</main></body></html>
